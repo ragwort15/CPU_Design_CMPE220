@@ -137,14 +137,16 @@ Example: `ADDI R1, -1` encodes `imm8 = 0xFF`.
 | ALU | `ALU rd, rs, FN` with FN = ADD SUB MUL DIV AND OR NOT SHL SHR CMP |
 | Jump / call target | label or number: `JNZ loop` · `CALL fact` |
 
-### Checked at assembly time (error message with line number, exit code 1)
+The assembler reads source **text** (it never opens a file); the programs are built into the simulator and run by name (`./cpu fact`).
+
+### Checked at assembly time (error message with line number, `assemble()` returns −1)
 
 | Check | Limit |
 |-------|-------|
 | Register | `R0`–`R15` only |
 | `LDI` immediate | 0 … 255 |
 | `ADDI` immediate | −128 … 127 |
-| Absolute address | 0 … 255 |
+| Absolute address, jump/`CALL` target | 0 … 255 |
 | `LDR`/`STR` offset | 0 … 15 |
 | Labels / `.equ` names | must exist; defining one twice is an error |
 | ALU function, mnemonic | must be a valid name |

@@ -1,5 +1,5 @@
 ==============================================================================
- Program: programs/fact.asm  (loaded, before execution)
+ Program: fact  (loaded, before execution)
 ==============================================================================
  Legend:  PC> next instruction   SP> top of stack   * changed by the last instruction
           Contents = decoded instruction (text) or value (data/stack)

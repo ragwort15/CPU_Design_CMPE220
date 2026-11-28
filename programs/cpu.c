@@ -17,33 +17,47 @@
  *  Immediates: imm8 is unsigned (0..255) except for ADDI, where it is
  *  signed two's complement (-128..127).
  * ==========================================================================*/
-#include <stdarg.h>
-#include <stdio.h>
-#include <string.h>
-
 #include "assembler.h"
 #include "cpu.h"
+#include "util.h"
 
 /* Record an error message in cpu->error; always returns -1. */
-static int fail(CPU *cpu, const char *fmt, ...) {
-    va_list ap;
-    va_start(ap, fmt);
-    vsnprintf(cpu->error, CPU_ERRLEN, fmt, ap);
-    va_end(ap);
+static int fail(CPU *cpu, const char *msg) {
+    str_copy(cpu->error, CPU_ERRLEN, msg);
+    return -1;
+}
+
+/* Same, with a number in the middle:  <before><value><after>.
+ * hex = 1 prints the value in hex (at least `digits` digits), else decimal. */
+static int fail_num(CPU *cpu, const char *before, long value, int hex, int digits,
+                    const char *after) {
+    Text t;
+    text_init(&t, cpu->error, CPU_ERRLEN);
+    text_str(&t, before);
+    if (hex) text_hex(&t, (unsigned long)value, digits);
+    else     text_dec(&t, value);
+    text_str(&t, after);
     return -1;
 }
 
 void cpu_reset(CPU *cpu) {
-    memset(cpu, 0, sizeof *cpu);
+    for (int a = 0; a < RAM_WORDS; a++) { cpu->ram[a] = 0; cpu->watch[a] = 0; }
+    for (int i = 0; i < NREG; i++) cpu->r[i] = 0;
+    cpu->ir = 0;
+    cpu->flags = 0;
+    cpu->halted = 0;
+    cpu->steps = 0;
+    cpu->text_words = 0;
+    cpu->error[0] = '\0';
     cpu->pc = TEXT_BASE;
     cpu->sp = SP_INIT;
 }
 
-int cpu_load(CPU *cpu, const char *path) {
+int cpu_load(CPU *cpu, const char *source) {
     cpu_reset(cpu);
-    int n = assemble(path, cpu->ram, RAM_WORDS);  /* Saima's assembler */
-    if (n < 0) return fail(cpu, "assembly of '%s' failed", path);
-    if (n > TEXT_END + 1) return fail(cpu, "program has %d words; text segment holds 64", n);
+    int n = assemble(source, cpu->ram, RAM_WORDS);  /* Saima's assembler */
+    if (n < 0) return fail(cpu, "assembly failed (see the asm: message above)");
+    if (n > TEXT_END + 1) return fail_num(cpu, "program has ", n, 0, 0, " words; text segment holds 64");
     cpu->text_words = n;
 
     /* Watch every data address the program loads from or stores to, so the
@@ -59,13 +73,13 @@ int cpu_load(CPU *cpu, const char *path) {
  *  Memory and stack helpers — every access is bounds-checked
  * -------------------------------------------------------------------------*/
 static int mem_read(CPU *cpu, int addr, uint16_t *out) {
-    if (addr < 0 || addr >= RAM_WORDS) return fail(cpu, "read from invalid address 0x%X", addr);
+    if (addr < 0 || addr >= RAM_WORDS) return fail_num(cpu, "read from invalid address 0x", addr, 1, 1, "");
     *out = cpu->ram[addr];
     return 0;
 }
 
 static int mem_write(CPU *cpu, int addr, uint16_t value, StepInfo *info) {
-    if (addr < 0 || addr >= RAM_WORDS) return fail(cpu, "write to invalid address 0x%X", addr);
+    if (addr < 0 || addr >= RAM_WORDS) return fail_num(cpu, "write to invalid address 0x", addr, 1, 1, "");
     if (cpu->ram[addr] != value) info->changed[addr] = 1;
     cpu->ram[addr] = value;
     cpu->watch[addr] = 1;
@@ -143,7 +157,7 @@ static int alu(CPU *cpu, unsigned fn, uint16_t a, uint16_t b, uint16_t *out) {
         break;
     case FN_SHR: full = a >> (b & 0xF);    break;
     default:
-        return fail(cpu, "unknown ALU function code 0x%X", fn);
+        return fail_num(cpu, "unknown ALU function code 0x", fn, 1, 1, "");
     }
 
     *out = (uint16_t)(full & 0xFFFF);
@@ -155,13 +169,16 @@ static int alu(CPU *cpu, unsigned fn, uint16_t a, uint16_t b, uint16_t *out) {
  *  One instruction cycle
  * -------------------------------------------------------------------------*/
 int cpu_step(CPU *cpu, StepInfo *info) {
-    memset(info, 0, sizeof *info);
+    info->step = 0;
+    info->addr = 0;
+    info->word = 0;
+    for (int a = 0; a < RAM_WORDS; a++) info->changed[a] = 0;
     if (cpu->halted) return fail(cpu, "CPU is halted");
 
     /* 1. FETCH ------------------------------------------------------------*/
     int addr = cpu->pc;
     if (addr < TEXT_BASE || addr > TEXT_END)
-        return fail(cpu, "PC 0x%02X is outside the text segment", addr);
+        return fail_num(cpu, "PC 0x", addr, 1, 2, " is outside the text segment");
     cpu->ir = cpu->ram[addr];
     cpu->pc = addr + 1;
 
@@ -239,7 +256,7 @@ int cpu_step(CPU *cpu, StepInfo *info) {
         } else if (fn == STK_POP) {
             if (pop(cpu, &cpu->r[rd])) return -1;
         } else {
-            return fail(cpu, "bad PUSH/POP selector %u", fn);
+            return fail_num(cpu, "bad PUSH/POP selector ", fn, 0, 0, "");
         }
         break;
     }
@@ -255,7 +272,7 @@ int cpu_run(CPU *cpu, long max_steps, StepHook hook) {
     StepInfo info;                            /* filled in by every step    */
     while (!cpu->halted) {
         if (cpu->steps >= max_steps)
-            return fail(cpu, "stopped after %ld steps (infinite loop?)", max_steps);
+            return fail_num(cpu, "stopped after ", max_steps, 0, 0, " steps (infinite loop?)");
         if (cpu_step(cpu, &info)) return -1;
         if (hook) hook(cpu, &info);
     }

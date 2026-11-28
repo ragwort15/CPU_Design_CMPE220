@@ -8,13 +8,16 @@
  *     CPU on its own, independent of the assembler).
  *  3. Recursion through Saima's assembler (CALL / RET / PUSH / POP).
  *
+ *  Like the rest of the project, this uses no library function except printf.
+ *
  *  Run from the repository root:   make test
  * ==========================================================================*/
-#include <stdio.h>
-#include <string.h>
+#include <stdio.h>      /* printf only */
 
 #include "cpu.h"
 #include "dump.h"
+#include "programs.h"
+#include "util.h"
 
 static int passed = 0, failed = 0;
 
@@ -37,7 +40,7 @@ static uint16_t I(unsigned op, unsigned rd, int imm8) {
 /* Load raw words at 0x00 and run to HALT. Returns 0 on success. */
 static int run_words(const uint16_t *words, int n, long max_steps) {
     cpu_reset(&cpu);
-    memcpy(cpu.ram, words, (size_t)n * sizeof words[0]);
+    for (int i = 0; i < n; i++) cpu.ram[i] = words[i];
     cpu.text_words = n;
     return cpu_run(&cpu, max_steps, NULL);
 }
@@ -59,7 +62,7 @@ static int only_touched(int data_addr) {
 /* ===== 1. EXPECTED_RESULTS.md ============================================*/
 static void test_exp(void) {
     const uint16_t text[] = {0x2000, 0x2108, 0x2208, 0x1010, 0x82FF, 0xB003, 0x4040, 0x0000};
-    CHECK(cpu_load(&cpu, "programs/exp.asm") == 8);
+    CHECK(cpu_load(&cpu, program_source("exp")) == 8);
     for (int a = 0; a < 8; a++) CHECK(cpu.ram[a] == text[a]);
     CHECK(cpu_run(&cpu, 1000, NULL) == 0);
     CHECK(cpu.r[0] == 0x0040 && cpu.r[1] == 0x0008 && cpu.r[2] == 0x0000);
@@ -72,7 +75,7 @@ static void test_exp(void) {
 static void test_fact(void) {
     const uint16_t text[] = {0x2001, 0x2108, 0x2301, 0x1012, 0x81FF,
                              0x1139, 0xB003, 0x4040, 0x0000};
-    CHECK(cpu_load(&cpu, "programs/fact.asm") == 9);
+    CHECK(cpu_load(&cpu, program_source("fact")) == 9);
     for (int a = 0; a < 9; a++) CHECK(cpu.ram[a] == text[a]);
     CHECK(cpu_run(&cpu, 1000, NULL) == 0);
     CHECK(cpu.r[0] == 0x9D80 && cpu.r[1] == 0x0001 && cpu.r[3] == 0x0001);
@@ -87,7 +90,7 @@ static void test_fact_checkpoints(void) {
     const uint16_t want[] = {0x0008, 0x0038, 0x0150, 0x0690, 0x1A40, 0x4EC0, 0x9D80};
     StepInfo info;
     int k = 0;
-    CHECK(cpu_load(&cpu, "programs/fact.asm") == 9);
+    CHECK(cpu_load(&cpu, program_source("fact")) == 9);
     while (!cpu.halted && cpu_step(&cpu, &info) == 0)
         if (info.addr == 0x03 && k < 7) CHECK(cpu.r[0] == want[k++]);
     CHECK(k == 7);
@@ -194,40 +197,36 @@ static void test_flags(void) {
 /* Errors stop the CPU with a message instead of crashing */
 static void test_errors(void) {
     CHECK(RUN(I(OP_LDI, 1, 4), R(OP_ALU, 1, 0, FN_DIV), 0x0000) != 0);
-    CHECK(strstr(cpu.error, "division") != NULL);
+    CHECK(str_contains(cpu.error, "division"));
     CHECK(RUN(R(OP_RET, 0, 0, 0)) != 0);                       /* empty stack        */
     CHECK(RUN(R(OP_STK, 1, 0, STK_POP), 0x0000) != 0);
     CHECK(RUN(I(OP_JMP, 0, 0)) != 0);                          /* runaway loop guard */
     CHECK(RUN(I(OP_JMP, 0, 0x40)) != 0);                       /* PC leaves text     */
     CHECK(RUN(R(OP_ALU, 1, 2, 0xC), 0x0000) != 0);             /* unknown ALU fn     */
-    CHECK(cpu_load(&cpu, "programs/does_not_exist.asm") < 0);
+    CHECK(program_source("does_not_exist") == 0);               /* unknown name       */
+    CHECK(cpu_load(&cpu, "BOGUS R1\n") < 0);                    /* assembler error    */
 }
 
 /* ===== 3. Recursion through Saima's assembler ============================ */
 static void test_recursive_factorial(void) {
-    const char *path = "tests/recursive_fact.tmp.asm";
-    FILE *f = fopen(path, "w");
-    CHECK(f != NULL);
-    if (!f) return;
-    fputs("main:   LDI  R1, 5\n"
-          "        CALL fact\n"
-          "        ST   0x40, R0\n"
-          "        HALT\n"
-          "fact:   LDI  R2, 1\n"
-          "        ALU  R1, R2, CMP\n"
-          "        JZ   base\n"
-          "        JN   base\n"
-          "        PUSH R1\n"
-          "        ADDI R1, -1\n"
-          "        CALL fact\n"
-          "        POP  R1\n"
-          "        ALU  R0, R1, MUL\n"
-          "        RET\n"
-          "base:   LDI  R0, 1\n"
-          "        RET\n", f);
-    fclose(f);
-    CHECK(cpu_load(&cpu, path) == 16);
-    remove(path);
+    const char *source =
+        "main:   LDI  R1, 5\n"
+        "        CALL fact\n"
+        "        ST   0x40, R0\n"
+        "        HALT\n"
+        "fact:   LDI  R2, 1\n"
+        "        ALU  R1, R2, CMP\n"
+        "        JZ   base\n"
+        "        JN   base\n"
+        "        PUSH R1\n"
+        "        ADDI R1, -1\n"
+        "        CALL fact\n"
+        "        POP  R1\n"
+        "        ALU  R0, R1, MUL\n"
+        "        RET\n"
+        "base:   LDI  R0, 1\n"
+        "        RET\n";
+    CHECK(cpu_load(&cpu, source) == 16);
     CHECK(cpu_run(&cpu, 1000, NULL) == 0);
     CHECK(cpu.ram[0x40] == 120);
     CHECK(cpu.sp == SP_INIT);                                  /* fully unwound      */
@@ -235,19 +234,14 @@ static void test_recursive_factorial(void) {
 
 /* LDR / STR with [base+offset] operands through Saima's assembler */
 static void test_indexed_via_assembler(void) {
-    const char *path = "tests/indexed.tmp.asm";
-    FILE *f = fopen(path, "w");
-    CHECK(f != NULL);
-    if (!f) return;
-    fputs("        LDI  R5, 0x50\n"
-          "        LDI  R2, 7\n"
-          "        STR  [R5+3], R2\n"      /* RAM[0x53] = 7 */
-          "        LDR  R3, [R5+3]\n"      /* R3 = 7        */
-          "        STR  [R5], R3\n"        /* RAM[0x50] = 7 */
-          "        HALT\n", f);
-    fclose(f);
-    CHECK(cpu_load(&cpu, path) == 6);
-    remove(path);
+    const char *source =
+        "        LDI  R5, 0x50\n"
+        "        LDI  R2, 7\n"
+        "        STR  [R5+3], R2\n"      /* RAM[0x53] = 7 */
+        "        LDR  R3, [R5+3]\n"      /* R3 = 7        */
+        "        STR  [R5], R3\n"        /* RAM[0x50] = 7 */
+        "        HALT\n";
+    CHECK(cpu_load(&cpu, source) == 6);
     CHECK(cpu.ram[2] == 0x6253 && cpu.ram[3] == 0x5353);
     CHECK(cpu_run(&cpu, 100, NULL) == 0);
     CHECK(cpu.ram[0x53] == 7 && cpu.ram[0x50] == 7 && cpu.r[3] == 7);
@@ -256,15 +250,15 @@ static void test_indexed_via_assembler(void) {
 /* Disassembler output matches the spec's syntax */
 static void test_disassemble(void) {
     char t[40];
-    disassemble(0x1012, t, sizeof t); CHECK(!strcmp(t, "ALU R0, R1, MUL"));
-    disassemble(0x81FF, t, sizeof t); CHECK(!strcmp(t, "ADDI R1, -1"));
-    disassemble(0x4040, t, sizeof t); CHECK(!strcmp(t, "ST 0x40, R0"));
-    disassemble(0x51E2, t, sizeof t); CHECK(!strcmp(t, "LDR R1, [R14+2]"));
-    disassemble(0x61E2, t, sizeof t); CHECK(!strcmp(t, "STR [R14+2], R1"));
-    disassemble(0xF100, t, sizeof t); CHECK(!strcmp(t, "PUSH R1"));
-    disassemble(0xF101, t, sizeof t); CHECK(!strcmp(t, "POP R1"));
-    disassemble(0xB003, t, sizeof t); CHECK(!strcmp(t, "JNZ 0x03"));
-    disassemble(0x0000, t, sizeof t); CHECK(!strcmp(t, "HALT"));
+    disassemble(0x1012, t, sizeof t); CHECK(str_eq(t, "ALU R0, R1, MUL"));
+    disassemble(0x81FF, t, sizeof t); CHECK(str_eq(t, "ADDI R1, -1"));
+    disassemble(0x4040, t, sizeof t); CHECK(str_eq(t, "ST 0x40, R0"));
+    disassemble(0x51E2, t, sizeof t); CHECK(str_eq(t, "LDR R1, [R14+2]"));
+    disassemble(0x61E2, t, sizeof t); CHECK(str_eq(t, "STR [R14+2], R1"));
+    disassemble(0xF100, t, sizeof t); CHECK(str_eq(t, "PUSH R1"));
+    disassemble(0xF101, t, sizeof t); CHECK(str_eq(t, "POP R1"));
+    disassemble(0xB003, t, sizeof t); CHECK(str_eq(t, "JNZ 0x03"));
+    disassemble(0x0000, t, sizeof t); CHECK(str_eq(t, "HALT"));
 }
 
 int main(void) {

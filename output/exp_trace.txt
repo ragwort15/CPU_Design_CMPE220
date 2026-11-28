@@ -1,5 +1,5 @@
 ==============================================================================
- Program: programs/exp.asm  (loaded, before execution)
+ Program: exp  (loaded, before execution)
 ==============================================================================
  Legend:  PC> next instruction   SP> top of stack   * changed by the last instruction
           Contents = decoded instruction (text) or value (data/stack)

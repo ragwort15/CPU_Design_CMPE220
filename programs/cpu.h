@@ -3,7 +3,8 @@
  *  Owner: Anupama Singh
  * ----------------------------------------------------------------------------
  *  Implements the finalized ISA in isa.h / docs/isa/FINALIZED_ISA.md.
- *  Programs are loaded with Saima's assembler: assemble(path, ram, RAM_WORDS).
+ *  Programs are loaded with Saima's assembler from assembly SOURCE TEXT
+ *  (no files are opened; see programs.c).
  *
  *  One instruction cycle (cpu_step):
  *    1. FETCH    IR <- RAM[PC],  PC <- PC + 1
@@ -45,9 +46,9 @@ typedef struct {
 /* Clear RAM and registers; PC = 0x00, SP = 0xFF, flags = 0. */
 void cpu_reset(CPU *cpu);
 
-/* Reset, then assemble the .asm file at `path` straight into RAM.
+/* Reset, then assemble the assembly text `source` straight into RAM.
  * Returns the number of instruction words, or -1 on an assembler error. */
-int cpu_load(CPU *cpu, const char *path);
+int cpu_load(CPU *cpu, const char *source);
 
 /* Execute one instruction. Returns 0, or -1 with cpu->error set. */
 int cpu_step(CPU *cpu, StepInfo *info);

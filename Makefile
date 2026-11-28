@@ -8,8 +8,8 @@
 
 CC      ?= gcc
 CFLAGS  ?= -std=c99 -Wall -Wextra -O2
-SRC     = programs/assembler.c programs/cpu.c programs/dump.c
-HEADERS = programs/isa.h programs/assembler.h programs/cpu.h programs/dump.h
+SRC     = programs/assembler.c programs/cpu.c programs/dump.c programs/util.c programs/programs.c
+HEADERS = programs/isa.h programs/assembler.h programs/cpu.h programs/dump.h programs/util.h programs/programs.h
 
 all: cpu
 
@@ -20,16 +20,16 @@ test_cpu: $(SRC) tests/test_cpu.c $(HEADERS)
 	$(CC) $(CFLAGS) -Iprograms -o $@ $(SRC) tests/test_cpu.c
 
 run: cpu
-	./cpu programs/exp.asm
-	./cpu programs/fact.asm
+	./cpu exp
+	./cpu fact
 
 test: test_cpu
 	./test_cpu
 
 traces: cpu
 	mkdir -p output
-	./cpu programs/exp.asm  > output/exp_trace.txt
-	./cpu programs/fact.asm > output/fact_trace.txt
+	./cpu exp  > output/exp_trace.txt
+	./cpu fact > output/fact_trace.txt
 
 clean:
 	rm -f cpu test_cpu cpu.exe test_cpu.exe

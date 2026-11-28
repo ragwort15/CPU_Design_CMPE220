@@ -1,10 +1,10 @@
 /* ============================================================================
  *  dump.c  —  memory / register printouts for the CPU simulator (see dump.h)
  * ==========================================================================*/
-#include <stdio.h>
-#include <string.h>
+#include <stdio.h>      /* printf only: prints the memory and registers */
 
 #include "dump.h"
+#include "util.h"
 
 #define LINE "=============================================================================="
 #define THIN "------------------------------------------------------------------------"
@@ -12,31 +12,43 @@
 static const char *ALU_NAME[] = {"ADD", "SUB", "MUL", "DIV", "AND",
                                  "OR",  "NOT", "SHL", "SHR", "CMP"};
 
-void disassemble(uint16_t w, char *out, size_t size) {
+/* Append "R<n>" */
+static void put_reg(Text *t, unsigned n) {
+    text_str(t, "R");
+    text_dec(t, n);
+}
+
+void disassemble(uint16_t w, char *out, int size) {
     unsigned op = (w >> 12) & 0xF, rd = (w >> 8) & 0xF, rs = (w >> 4) & 0xF;
     unsigned fn = w & 0xF, imm = w & 0xFF;
     int simm = (imm & 0x80) ? (int)imm - 0x100 : (int)imm;
+    Text t;
+    text_init(&t, out, size);
 
     switch (op) {
-    case OP_HALT: snprintf(out, size, "HALT"); break;
+    case OP_HALT: text_str(&t, "HALT"); break;
     case OP_ALU:
-        if (fn <= FN_CMP) snprintf(out, size, "ALU R%u, R%u, %s", rd, rs, ALU_NAME[fn]);
-        else              snprintf(out, size, "ALU ??? (fn %u)", fn);
+        text_str(&t, "ALU ");  put_reg(&t, rd);  text_str(&t, ", ");  put_reg(&t, rs);
+        text_str(&t, ", ");
+        if (fn <= FN_CMP) { text_str(&t, ALU_NAME[fn]); }
+        else { text_str(&t, "??? (fn "); text_dec(&t, fn); text_str(&t, ")"); }
         break;
-    case OP_LDI:  snprintf(out, size, "LDI R%u, %u", rd, imm); break;
-    case OP_LD:   snprintf(out, size, "LD R%u, [0x%02X]", rd, imm); break;
-    case OP_ST:   snprintf(out, size, "ST 0x%02X, R%u", imm, rd); break;
-    case OP_LDR:  snprintf(out, size, "LDR R%u, [R%u+%u]", rd, rs, fn); break;
-    case OP_STR:  snprintf(out, size, "STR [R%u+%u], R%u", rs, fn, rd); break;
-    case OP_MOV:  snprintf(out, size, "MOV R%u, R%u", rd, rs); break;
-    case OP_ADDI: snprintf(out, size, "ADDI R%u, %d", rd, simm); break;
-    case OP_JMP:  snprintf(out, size, "JMP 0x%02X", imm); break;
-    case OP_JZ:   snprintf(out, size, "JZ 0x%02X", imm); break;
-    case OP_JNZ:  snprintf(out, size, "JNZ 0x%02X", imm); break;
-    case OP_JN:   snprintf(out, size, "JN 0x%02X", imm); break;
-    case OP_CALL: snprintf(out, size, "CALL 0x%02X", imm); break;
-    case OP_RET:  snprintf(out, size, "RET"); break;
-    default:      snprintf(out, size, fn == STK_PUSH ? "PUSH R%u" : "POP R%u", rd); break;
+    case OP_LDI:  text_str(&t, "LDI ");  put_reg(&t, rd);  text_str(&t, ", ");  text_dec(&t, imm); break;
+    case OP_LD:   text_str(&t, "LD ");   put_reg(&t, rd);  text_str(&t, ", [0x"); text_hex(&t, imm, 2); text_str(&t, "]"); break;
+    case OP_ST:   text_str(&t, "ST 0x"); text_hex(&t, imm, 2); text_str(&t, ", "); put_reg(&t, rd); break;
+    case OP_LDR:  text_str(&t, "LDR ");  put_reg(&t, rd);  text_str(&t, ", [");  put_reg(&t, rs);
+                  text_str(&t, "+");     text_dec(&t, fn); text_str(&t, "]"); break;
+    case OP_STR:  text_str(&t, "STR ["); put_reg(&t, rs);  text_str(&t, "+");    text_dec(&t, fn);
+                  text_str(&t, "], ");   put_reg(&t, rd); break;
+    case OP_MOV:  text_str(&t, "MOV ");  put_reg(&t, rd);  text_str(&t, ", ");  put_reg(&t, rs); break;
+    case OP_ADDI: text_str(&t, "ADDI "); put_reg(&t, rd);  text_str(&t, ", ");  text_dec(&t, simm); break;
+    case OP_JMP:  text_str(&t, "JMP 0x");  text_hex(&t, imm, 2); break;
+    case OP_JZ:   text_str(&t, "JZ 0x");   text_hex(&t, imm, 2); break;
+    case OP_JNZ:  text_str(&t, "JNZ 0x");  text_hex(&t, imm, 2); break;
+    case OP_JN:   text_str(&t, "JN 0x");   text_hex(&t, imm, 2); break;
+    case OP_CALL: text_str(&t, "CALL 0x"); text_hex(&t, imm, 2); break;
+    case OP_RET:  text_str(&t, "RET"); break;
+    default:      text_str(&t, fn == STK_PUSH ? "PUSH " : "POP ");  put_reg(&t, rd); break;
     }
 }
 
@@ -73,12 +85,18 @@ static void print_memory(const CPU *cpu, const uint8_t *changed) {
         if (a == cpu->pc && !cpu->halted)        mark = "PC>";
         else if (a == cpu->sp && cpu->sp < SP_INIT) mark = "SP>";
 
-        if (is_text)
-            disassemble(w, text, sizeof text);                 /* instruction */
-        else if (w & 0x8000)
-            snprintf(text, sizeof text, "%u  (signed %d)", w, (int)w - 0x10000);
-        else
-            snprintf(text, sizeof text, "%u", w);              /* value       */
+        Text t;
+        text_init(&t, text, (int)sizeof text);
+        if (is_text) {
+            disassemble(w, text, (int)sizeof text);            /* instruction */
+        } else {
+            text_dec(&t, w);                                   /* value       */
+            if (w & 0x8000) {                                  /* also signed */
+                text_str(&t, "  (signed ");
+                text_dec(&t, (int)w - 0x10000);
+                text_str(&t, ")");
+            }
+        }
 
         binary16(w, bin);
         printf(" %-4s0x%02X  %-6s 0x%04X  %s  %s%s\n", mark, a, segment(a), w, bin, text,
@@ -139,7 +157,7 @@ void dump_loaded(const CPU *cpu, const char *program_name) {
 
 void dump_step(const CPU *cpu, const StepInfo *info) {
     char text[40];
-    disassemble(info->word, text, sizeof text);
+    disassemble(info->word, text, (int)sizeof text);
     printf("%s\n Step %3ld | executed 0x%02X: %-20s (0x%04X)\n%s\n", LINE, info->step,
            info->addr, text, info->word, LINE);
     print_memory(cpu, info->changed);
