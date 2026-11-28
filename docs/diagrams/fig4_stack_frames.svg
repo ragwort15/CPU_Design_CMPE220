@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="790" viewBox="0 0 980 790" font-family="'DejaVu Sans','Helvetica Neue',Arial,sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs>
+<marker id="d" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#334155"/></marker>
+<marker id="u" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#15803d"/></marker>
+</defs>
+<rect width="980" height="790" fill="#ffffff"/>
+<text x="490" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">Stack frames of fact(5)  —  deepest point (after the 5th CALL)</text>
+<text x="250" y="72" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">STACK segment 0xC0–0xFF (top part)</text>
+<text x="250" y="90" text-anchor="middle" font-size="12" fill="#334155">grows DOWN: each PUSH/CALL moves SP to a lower address</text>
+<rect x="130" y="112" width="230" height="52" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+<text x="118" y="143.0" text-anchor="end" font-size="14" font-family="monospace" fill="#0f172a">0xFF</text>
+<text x="245.0" y="143.0" text-anchor="middle" font-size="13" fill="#64748b" font-style="italic">empty (SP starts here)</text>
+<rect x="130" y="164" width="230" height="52" fill="#fde68a" stroke="#334155" stroke-width="1.5"/>
+<text x="118" y="195.0" text-anchor="end" font-size="14" font-family="monospace" fill="#0f172a">0xFE</text>
+<text x="245.0" y="187.0" text-anchor="middle" font-size="16" font-weight="700" font-family="monospace" fill="#0f172a">0x0002</text>
+<text x="245.0" y="205.0" text-anchor="middle" font-size="12" fill="#334155">return addr → main</text>
+<rect x="130" y="216" width="230" height="52" fill="#fde68a" stroke="#334155" stroke-width="1.5"/>
+<text x="118" y="247.0" text-anchor="end" font-size="14" font-family="monospace" fill="#0f172a">0xFD</text>
+<text x="245.0" y="239.0" text-anchor="middle" font-size="16" font-weight="700" font-family="monospace" fill="#0f172a">5</text>
+<text x="245.0" y="257.0" text-anchor="middle" font-size="12" fill="#334155">saved k = 5</text>
+<rect x="130" y="268" width="230" height="52" fill="#bfdbfe" stroke="#334155" stroke-width="1.5"/>
+<text x="118" y="299.0" text-anchor="end" font-size="14" font-family="monospace" fill="#0f172a">0xFC</text>
+<text x="245.0" y="291.0" text-anchor="middle" font-size="16" font-weight="700" font-family="monospace" fill="#0f172a">0x000B</text>
+<text x="245.0" y="309.0" text-anchor="middle" font-size="12" fill="#334155">return addr → fact</text>
+<rect x="130" y="320" width="230" height="52" fill="#bfdbfe" stroke="#334155" stroke-width="1.5"/>
+<text x="118" y="351.0" text-anchor="end" font-size="14" font-family="monospace" fill="#0f172a">0xFB</text>
+<text x="245.0" y="343.0" text-anchor="middle" font-size="16" font-weight="700" font-family="monospace" fill="#0f172a">4</text>
+<text x="245.0" y="361.0" text-anchor="middle" font-size="12" fill="#334155">saved k = 4</text>
+<rect x="130" y="372" width="230" height="52" fill="#fecaca" stroke="#334155" stroke-width="1.5"/>
+<text x="118" y="403.0" text-anchor="end" font-size="14" font-family="monospace" fill="#0f172a">0xFA</text>
+<text x="245.0" y="395.0" text-anchor="middle" font-size="16" font-weight="700" font-family="monospace" fill="#0f172a">0x000B</text>
+<text x="245.0" y="413.0" text-anchor="middle" font-size="12" fill="#334155">return addr → fact</text>
+<rect x="130" y="424" width="230" height="52" fill="#fecaca" stroke="#334155" stroke-width="1.5"/>
+<text x="118" y="455.0" text-anchor="end" font-size="14" font-family="monospace" fill="#0f172a">0xF9</text>
+<text x="245.0" y="447.0" text-anchor="middle" font-size="16" font-weight="700" font-family="monospace" fill="#0f172a">3</text>
+<text x="245.0" y="465.0" text-anchor="middle" font-size="12" fill="#334155">saved k = 3</text>
+<rect x="130" y="476" width="230" height="52" fill="#dcfce7" stroke="#334155" stroke-width="1.5"/>
+<text x="118" y="507.0" text-anchor="end" font-size="14" font-family="monospace" fill="#0f172a">0xF8</text>
+<text x="245.0" y="499.0" text-anchor="middle" font-size="16" font-weight="700" font-family="monospace" fill="#0f172a">0x000B</text>
+<text x="245.0" y="517.0" text-anchor="middle" font-size="12" fill="#334155">return addr → fact</text>
+<rect x="130" y="528" width="230" height="52" fill="#dcfce7" stroke="#334155" stroke-width="1.5"/>
+<text x="118" y="559.0" text-anchor="end" font-size="14" font-family="monospace" fill="#0f172a">0xF7</text>
+<text x="245.0" y="551.0" text-anchor="middle" font-size="16" font-weight="700" font-family="monospace" fill="#0f172a">2</text>
+<text x="245.0" y="569.0" text-anchor="middle" font-size="12" fill="#334155">saved k = 2</text>
+<rect x="130" y="580" width="230" height="52" fill="#e9d5ff" stroke="#334155" stroke-width="1.5"/>
+<text x="118" y="611.0" text-anchor="end" font-size="14" font-family="monospace" fill="#0f172a">0xF6</text>
+<text x="245.0" y="603.0" text-anchor="middle" font-size="16" font-weight="700" font-family="monospace" fill="#0f172a">0x000B</text>
+<text x="245.0" y="621.0" text-anchor="middle" font-size="12" fill="#334155">return addr → fact</text>
+<rect x="130" y="632" width="230" height="52" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="118" y="663.0" text-anchor="end" font-size="14" font-family="monospace" fill="#64748b">0xF5</text>
+<text x="245.0" y="663.0" text-anchor="middle" font-size="13" fill="#64748b" font-style="italic">free (next PUSH goes here)</text>
+<line x1="30" y1="606.0" x2="52" y2="606.0" stroke="#b91c1c" stroke-width="2.5" marker-end="url(#d)"/>
+<text x="26" y="611.0" text-anchor="end" font-size="15" font-weight="700" fill="#b91c1c">SP</text>
+<path d="M374,168 L382,168 L382,264 L374,264" fill="none" stroke="#334155" stroke-width="1.5"/>
+<rect x="388" y="204.0" width="64" height="24" rx="4" fill="#fde68a" stroke="#334155" stroke-width="1"/>
+<text x="420" y="221.0" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">fact(5)</text>
+<path d="M374,272 L382,272 L382,368 L374,368" fill="none" stroke="#334155" stroke-width="1.5"/>
+<rect x="388" y="308.0" width="64" height="24" rx="4" fill="#bfdbfe" stroke="#334155" stroke-width="1"/>
+<text x="420" y="325.0" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">fact(4)</text>
+<path d="M374,376 L382,376 L382,472 L374,472" fill="none" stroke="#334155" stroke-width="1.5"/>
+<rect x="388" y="412.0" width="64" height="24" rx="4" fill="#fecaca" stroke="#334155" stroke-width="1"/>
+<text x="420" y="429.0" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">fact(3)</text>
+<path d="M374,480 L382,480 L382,576 L374,576" fill="none" stroke="#334155" stroke-width="1.5"/>
+<rect x="388" y="516.0" width="64" height="24" rx="4" fill="#dcfce7" stroke="#334155" stroke-width="1"/>
+<text x="420" y="533.0" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">fact(2)</text>
+<path d="M374,584 L382,584 L382,628 L374,628" fill="none" stroke="#334155" stroke-width="1.5"/>
+<rect x="388" y="594.0" width="64" height="24" rx="4" fill="#e9d5ff" stroke="#334155" stroke-width="1"/>
+<text x="420" y="611.0" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">fact(1)</text>
+<text x="245" y="718" text-anchor="middle" font-size="12" fill="#334155">Frame = return address pushed by CALL</text>
+<text x="245" y="736" text-anchor="middle" font-size="12" fill="#334155">+ the k that fact saved with PUSH.</text>
+<text x="245" y="754" text-anchor="middle" font-size="12" fill="#334155">fact(1) is the base case: it saves nothing.</text>
+<text x="730" y="72" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Calls go down, return values come back up</text>
+<rect x="640" y="112" width="150" height="54" rx="6" fill="#fde68a" stroke="#334155" stroke-width="1.5"/>
+<text x="715.0" y="136" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">fact(5)</text>
+<text x="715.0" y="155" text-anchor="middle" font-size="12" fill="#334155">R1 = 5</text>
+<line x1="680" y1="166" x2="680" y2="205" stroke="#334155" stroke-width="2" marker-end="url(#d)"/>
+<text x="674" y="191" text-anchor="end" font-size="12" fill="#334155">CALL</text>
+<rect x="640" y="206" width="150" height="54" rx="6" fill="#bfdbfe" stroke="#334155" stroke-width="1.5"/>
+<text x="715.0" y="230" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">fact(4)</text>
+<text x="715.0" y="249" text-anchor="middle" font-size="12" fill="#334155">R1 = 4</text>
+<line x1="680" y1="260" x2="680" y2="299" stroke="#334155" stroke-width="2" marker-end="url(#d)"/>
+<text x="674" y="285" text-anchor="end" font-size="12" fill="#334155">CALL</text>
+<rect x="640" y="300" width="150" height="54" rx="6" fill="#fecaca" stroke="#334155" stroke-width="1.5"/>
+<text x="715.0" y="324" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">fact(3)</text>
+<text x="715.0" y="343" text-anchor="middle" font-size="12" fill="#334155">R1 = 3</text>
+<line x1="680" y1="354" x2="680" y2="393" stroke="#334155" stroke-width="2" marker-end="url(#d)"/>
+<text x="674" y="379" text-anchor="end" font-size="12" fill="#334155">CALL</text>
+<rect x="640" y="394" width="150" height="54" rx="6" fill="#dcfce7" stroke="#334155" stroke-width="1.5"/>
+<text x="715.0" y="418" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">fact(2)</text>
+<text x="715.0" y="437" text-anchor="middle" font-size="12" fill="#334155">R1 = 2</text>
+<line x1="680" y1="448" x2="680" y2="487" stroke="#334155" stroke-width="2" marker-end="url(#d)"/>
+<text x="674" y="473" text-anchor="end" font-size="12" fill="#334155">CALL</text>
+<rect x="640" y="488" width="150" height="54" rx="6" fill="#e9d5ff" stroke="#334155" stroke-width="1.5"/>
+<text x="715.0" y="512" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">fact(1)</text>
+<text x="715.0" y="531" text-anchor="middle" font-size="12" fill="#334155">R1 = 1</text>
+<line x1="750" y1="205" x2="750" y2="167" stroke="#15803d" stroke-width="2" marker-end="url(#u)"/>
+
+<line x1="750" y1="299" x2="750" y2="261" stroke="#15803d" stroke-width="2" marker-end="url(#u)"/>
+
+<line x1="750" y1="393" x2="750" y2="355" stroke="#15803d" stroke-width="2" marker-end="url(#u)"/>
+
+<line x1="750" y1="487" x2="750" y2="449" stroke="#15803d" stroke-width="2" marker-end="url(#u)"/>
+
+<text x="758" y="190.0" font-size="12" font-weight="700" fill="#15803d">fact(4) returns 4 × 6 = 24</text>
+<text x="758" y="284.0" font-size="12" font-weight="700" fill="#15803d">fact(3) returns 3 × 2 = 6</text>
+<text x="758" y="378.0" font-size="12" font-weight="700" fill="#15803d">fact(2) returns 2 × 1 = 2</text>
+<text x="758" y="472.0" font-size="12" font-weight="700" fill="#15803d">fact(1) returns 1</text>
+<line x1="715.0" y1="86" x2="715.0" y2="110" stroke="#334155" stroke-width="2" marker-end="url(#d)"/>
+<text x="723.0" y="102" font-size="12" fill="#334155">main: R1 = n = 5, CALL fact</text>
+<text x="640" y="572" font-size="13" font-weight="700" fill="#15803d">fact(5) returns 5 × 24 = 120 → R0 = 120</text>
+<text x="640" y="592" font-size="12" fill="#334155">main then stores it: RAM[0x41] = 120 (0x0078)</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpkNWUyZWIwYi03MWJmLTQ2MDEtYjBkYS0yNzU0N2Q0MmRkM2UAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaG6SdMOsAH6V+piYLKdJ+uQAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDowNTIwMGZjYy0yODhjLTQ5M2UtYTdmNy1kMmRmYmVkZWJiOWNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNogLNbgx56S+PN/tK2Tcnv+gAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggbD+syI/A928esgMkewy7NH48Sk93LOPlShGsCC3ytLykZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaP4ZBm6jkxZMvp6wsBlFM0QAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIBSlyNGoC4wcC62iovYz+P3R2zsYM6k53ctjWWa4kb59ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSxGZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmQ1ZTJlYjBiLTcxYmYtNDYwMS1iMGRhLTI3NTQ3ZDQyZGQzZS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmNlYjRjYTgyLTA4YzctNDQwNy05ZTY1LWUwNDgwZDFmYTgwMnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBsP6zIj8D3bx6yAyR7DLs0fjxKT3cs4+VKEawILfK0vKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg4zR1SKDPu4PzBdRJjhUUPIMAGNP/Hn20iYDsqCKCfNyiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggTUChDrweKRSIt2ULba1nLDnkaSlQIs/EWIw6lxAGW/x0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQNcc0w94Ysg0APudF26YPonjSD5fBjG2mwSy62Yt+sliWcj2rwtuPV0t6b5e2vsEglpbsQZsvbD36NXRKri8eFE=</c2pa:manifest></metadata></svg>

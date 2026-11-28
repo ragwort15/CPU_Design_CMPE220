@@ -131,6 +131,7 @@ Example: `ADDI R1, -1` encodes `imm8 = 0xFF`.
 | Comment | `; text` |
 | Label | `loop:` (names the address of the next instruction) |
 | Constant / data address | `.equ result, 0x40` (emits no word) |
+| Start value for a data cell | `.word n, 5` puts 5 in RAM[n] when the program is loaded (address 0x40–0xBF; emits no instruction) |
 | Immediates | decimal, negative decimal, or `0xHEX` |
 | Absolute memory | `LD R1, [0x40]` · `ST [0x40], R0` · brackets optional · a `.equ` name or label may replace the number: `ST [result], R0` |
 | Indexed memory | `LDR R2, [R5+3]` · `STR [R5+3], R2` · offset 0–15, `[R5]` means offset 0 |
@@ -147,6 +148,7 @@ The assembler reads source **text** (it never opens a file); the programs are bu
 | `LDI` immediate | 0 … 255 |
 | `ADDI` immediate | −128 … 127 |
 | Absolute address, jump/`CALL` target | 0 … 255 |
+| `.word` address / value | 0x40 … 0xBF / −32768 … 65535 |
 | `LDR`/`STR` offset | 0 … 15 |
 | Labels / `.equ` names | must exist; defining one twice is an error |
 | ALU function, mnemonic | must be a valid name |

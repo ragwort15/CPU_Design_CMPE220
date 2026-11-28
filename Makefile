@@ -19,19 +19,25 @@ cpu: $(SRC) programs/main.c $(HEADERS)
 test_cpu: $(SRC) tests/test_cpu.c $(HEADERS)
 	$(CC) $(CFLAGS) -Iprograms -o $@ $(SRC) tests/test_cpu.c
 
+test_fact_rec: $(SRC) tests/test_fact_rec.c $(HEADERS)
+	$(CC) $(CFLAGS) -Iprograms -o $@ $(SRC) tests/test_fact_rec.c
+
 run: cpu
 	./cpu exp
 	./cpu fact
+	./cpu fact_rec
 
-test: test_cpu
+test: test_cpu test_fact_rec
 	./test_cpu
+	./test_fact_rec
 
 traces: cpu
 	mkdir -p output
 	./cpu exp  > output/exp_trace.txt
 	./cpu fact > output/fact_trace.txt
+	./cpu fact_rec > output/fact_rec_trace.txt
 
 clean:
-	rm -f cpu test_cpu cpu.exe test_cpu.exe
+	rm -f cpu test_cpu test_fact_rec cpu.exe test_cpu.exe test_fact_rec.exe
 
 .PHONY: all run test traces clean

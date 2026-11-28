@@ -20,6 +20,9 @@
  *    - .equ NAME, value  names an address, then LD/ST can use it:
  *                                .equ result, 0x40
  *                                ST   [result], R0
+ *    - .word ADDR, value  puts a value in the data or heap area (0x40..0xBF)
+ *                         when the program is loaded (a global with a start
+ *                         value):                  .word n, 5
  *
  *  Errors (printed with the source line number; assemble() returns -1):
  *    bad register, unknown label, bad ALU function, number out of range,
@@ -46,6 +49,12 @@ static int g_nsyms;
 static char g_line[MAXLINES][LINELEN];
 static int  g_srcline[MAXLINES];     /* real source line number of each one */
 static int  g_nlines;
+
+/* ---- start values for data/heap cells, set by ".word ADDR, value" --------*/
+#define MAXWORDS 64
+static int g_waddr[MAXWORDS];
+static int g_wval[MAXWORDS];
+static int g_nwords;
 
 /* ---------- small helpers -------------------------------------------------*/
 
@@ -339,6 +348,7 @@ int assemble(const char *source, uint16_t *ram, int ram_words) {
     char buf[LINELEN];
     g_nlines = 0;
     g_nsyms = 0;
+    g_nwords = 0;
 
     /* ---- pass 1: collect labels and keep the real instruction lines ---- */
     int addr = 0;          /* address the next instruction will get          */
@@ -385,6 +395,37 @@ int assemble(const char *source, uint16_t *ram, int ram_words) {
             continue;
         }
 
+        /* .word ADDR, value  -> start value for a data/heap cell; emits no word */
+        if (buf[0] == '.' && buf[1] == 'w' && buf[2] == 'o' && buf[3] == 'r' &&
+            buf[4] == 'd' && is_space(buf[5])) {
+            char word[16], parts[3][MAXLABEL];
+            parts[0][0] = parts[1][0] = parts[2][0] = '\0';
+            int cnt = split_line(buf, word, parts, srcno);
+            int wa, wv;
+            if (cnt != 2 || value_of(parts[0], srcno, &wa) != 0 ||
+                value_of(parts[1], srcno, &wv) != 0) {
+                printf("asm: bad .word (use: .word ADDR, value) on line %d\n", srcno);
+                return -1;
+            }
+            if (wa < DATA_BASE || wa >= STACK_BASE) {
+                printf("asm: .word address %d must be in 0x%02X..0x%02X on line %d\n",
+                       wa, DATA_BASE, STACK_BASE - 1, srcno);
+                return -1;
+            }
+            if (wv < -32768 || wv > 65535) {
+                printf("asm: .word value %d does not fit in 16 bits on line %d\n", wv, srcno);
+                return -1;
+            }
+            if (g_nwords >= MAXWORDS) {
+                printf("asm: too many .word lines (max %d) at line %d\n", MAXWORDS, srcno);
+                return -1;
+            }
+            g_waddr[g_nwords] = wa;
+            g_wval[g_nwords] = wv;
+            g_nwords++;
+            continue;
+        }
+
         int colon = find_char(buf, ':');
         char *code = buf;                          /* the instruction part   */
         if (colon >= 0) {                          /* a label is defined     */
@@ -416,5 +457,9 @@ int assemble(const char *source, uint16_t *ram, int ram_words) {
         if (encode(g_line[i], g_srcline[i], &word) != 0) return -1;
         ram[i] = word;
     }
+
+    /* ---- place the .word start values in the data / heap area ---- */
+    for (int i = 0; i < g_nwords; i++)
+        if (g_waddr[i] < ram_words) ram[g_waddr[i]] = (uint16_t)(g_wval[i] & 0xFFFF);
     return g_nlines;
 }
