@@ -33,6 +33,11 @@ typedef struct {
     uint8_t  watch[RAM_WORDS]; /* data cells to show in dumps: LD/ST targets
                                   plus every address ever written           */
     char     error[CPU_ERRLEN];/* message when a step fails                 */
+    /* ALU contents of the last instruction (shown in the trace)          */
+    int      alu_used;         /* 1 if the last instruction used the ALU   */
+    unsigned alu_fn;           /* operation: FN_ADD .. FN_CMP              */
+    uint16_t alu_a, alu_b;     /* the two operands (A = rd, B = rs or imm) */
+    uint16_t alu_out;          /* the result the ALU produced              */
 } CPU;
 
 /* What one step did, so the dump can show it. */

@@ -4,5 +4,3 @@ test_cpu
 *.o
 *.tmp.asm
 .DS_Store
-test_fact_rec
-test_fact_rec.exe

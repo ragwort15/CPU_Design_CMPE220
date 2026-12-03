@@ -6,7 +6,7 @@
  *  ./cpu fact --quiet        only the loaded and final RAM
  *  ./cpu fact --max-steps 500
  *
- *  The program is chosen by NAME (exp, fact): the assembly text is built into
+ *  The program is chosen by NAME (add, mul, exp, fact): the assembly text is built into
  *  the simulator (programs.c) because we may not use library file functions.
  *  Output and messages use printf only.
  * ==========================================================================*/
@@ -58,7 +58,7 @@ int main(int argc, char **argv) {
         return 1;
     }
 
-    dump_loaded(&cpu, name);
+    dump_loaded(&cpu, name);           /* full trace: every instruction */
     if (cpu_run(&cpu, max_steps, quiet ? 0 : dump_step) < 0) {
         printf("CPU error at step %ld: %s\n", cpu.steps + 1, cpu.error);
         return 1;

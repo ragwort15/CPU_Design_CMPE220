@@ -72,6 +72,18 @@ static void test_exp(void) {
     CHECK(only_touched(0x40));
 }
 
+/* add.c / mul.c: a = RAM[0x40], b = RAM[0x41], answer -> RAM[0x42] */
+static void test_two_numbers(const char *name, uint16_t fn, uint16_t a, uint16_t b, uint16_t want) {
+    const uint16_t text[] = {0x3040, 0x3141, (uint16_t)(0x1010 | fn), 0x4042, 0x0000};
+    CHECK(cpu_load(&cpu, program_source(name)) == 5);
+    for (int i = 0; i < 5; i++) CHECK(cpu.ram[i] == text[i]);
+    CHECK(cpu.ram[0x40] == a && cpu.ram[0x41] == b && cpu.ram[0x42] == 0);
+    CHECK(cpu_run(&cpu, 100, NULL) == 0);
+    CHECK(cpu.r[0] == want && cpu.r[1] == b);
+    CHECK(cpu.ram[0x42] == want);
+    CHECK(cpu.pc == 0x05 && cpu.sp == 0xFF && cpu.steps == 5);
+}
+
 static void test_fact(void) {
     const uint16_t text[] = {0x2001, 0x2108, 0x2301, 0x1012, 0x81FF,
                              0x1139, 0xB003, 0x4040, 0x0000};
@@ -261,7 +273,25 @@ static void test_disassemble(void) {
     disassemble(0x0000, t, sizeof t); CHECK(str_eq(t, "HALT"));
 }
 
+/* ===== ALU contents shown in the trace ===================================*/
+static void test_alu_contents(void) {
+    StepInfo info;
+    cpu_reset(&cpu);
+    cpu.ram[0] = I(OP_LDI, 0, 8);                 /* R0 = 8                 */
+    cpu.ram[1] = I(OP_LDI, 1, 7);                 /* R1 = 7                 */
+    cpu.ram[2] = R(OP_ALU, 0, 1, FN_MUL);         /* R0 = R0 * R1           */
+    cpu.ram[3] = 0x0000;
+    cpu.text_words = 4;
+    CHECK(cpu_step(&cpu, &info) == 0 && cpu.alu_used == 0);   /* LDI: ALU idle */
+    CHECK(cpu_step(&cpu, &info) == 0 && cpu.alu_used == 0);
+    CHECK(cpu_step(&cpu, &info) == 0 && cpu.alu_used == 1);   /* MUL uses ALU  */
+    CHECK(cpu.alu_fn == FN_MUL && cpu.alu_a == 8 && cpu.alu_b == 7 && cpu.alu_out == 56);
+    CHECK(cpu_step(&cpu, &info) == 0 && cpu.alu_used == 0);   /* HALT: idle    */
+}
+
 int main(void) {
+    test_two_numbers("add", FN_ADD, 5, 7, 12);
+    test_two_numbers("mul", FN_MUL, 6, 7, 42);
     test_exp();
     test_fact();
     test_fact_checkpoints();
@@ -274,6 +304,7 @@ int main(void) {
     test_recursive_factorial();
     test_indexed_via_assembler();
     test_disassemble();
+    test_alu_contents();
     printf("%d checks passed, %d failed\n", passed, failed);
     return failed ? 1 : 0;
 }

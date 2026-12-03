@@ -162,6 +162,13 @@ static int alu(CPU *cpu, unsigned fn, uint16_t a, uint16_t b, uint16_t *out) {
 
     *out = (uint16_t)(full & 0xFFFF);
     set_zncv(cpu, *out, carry, overflow);
+
+    /* remember what the ALU did, so the trace can show the ALU contents */
+    cpu->alu_used = 1;
+    cpu->alu_fn   = fn;
+    cpu->alu_a    = a;
+    cpu->alu_b    = b;
+    cpu->alu_out  = *out;
     return 0;
 }
 
@@ -170,6 +177,7 @@ static int alu(CPU *cpu, unsigned fn, uint16_t a, uint16_t b, uint16_t *out) {
  * -------------------------------------------------------------------------*/
 int cpu_step(CPU *cpu, StepInfo *info) {
     info->step = 0;
+    cpu->alu_used = 0;                        /* set again by alu() if used */
     info->addr = 0;
     info->word = 0;
     for (int a = 0; a < RAM_WORDS; a++) info->changed[a] = 0;
