@@ -47,12 +47,29 @@ All values verified against the finalized ISA v1.0.
 
 ---
 
+## Programs C and D — `add.asm` (5 + 7 = 12) and `mul.asm` (6 × 7 = 42)
+
+**Loaded:** text `3040 3141 1010 4042 0000` (add) / `3040 3141 1012 4042 0000` (mul);
+data RAM[0x40] = a, RAM[0x41] = b.
+
+| Where | add | mul |
+|-------|-----|-----|
+| R0 (answer) | `0x000C` = **12** | `0x002A` = **42** |
+| R1 (b) | `0x0007` | `0x0007` |
+| RAM[0x42] (answer) | `0x000C` | `0x002A` |
+| PC · SP | `0x05` · `0xFF` | `0x05` · `0xFF` |
+| Total steps | 5 | 5 |
+
+---
+
 ## Quick self-check for the production sim
 
 ```
 exp.asm  -> RAM[0x40] == 0x0040 (64)     and R0 == 0x0040
 fact.asm -> RAM[0x40] == 0x9D80 (40320)  and R0 == 0x9D80
+add.asm  -> RAM[0x42] == 0x000C (12)     and R0 == 0x000C
+mul.asm  -> RAM[0x42] == 0x002A (42)     and R0 == 0x002A
 ```
 
-If both hold with the stack pointer back at `0xFF` and no other RAM cell
+If all hold with the stack pointer back at `0xFF` and no other RAM cell
 outside the text/data regions touched, the run is correct.

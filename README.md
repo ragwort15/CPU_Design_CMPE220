@@ -29,7 +29,7 @@ make            # builds ./cpu
 Without `make`, build with one command:
 
 ```bash
-gcc -std=c99 -O2 -fno-builtin -Iprograms -o cpu programs/assembler.c programs/cpu.c programs/dump.c programs/util.c programs/programs.c programs/main.c
+gcc -std=c99 -O2 -fno-builtin -fno-stack-protector -Iprograms -o cpu programs/assembler.c programs/cpu.c programs/dump.c programs/util.c programs/programs.c programs/main.c
 ```
 
 | Command | What it does |

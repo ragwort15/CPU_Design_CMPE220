@@ -9,7 +9,8 @@
 CC      ?= gcc
 # -fno-builtin: stop gcc from replacing our own loops with C library calls
 #               (e.g. str_len -> strlen); only printf may be linked.
-CFLAGS  ?= -std=c99 -Wall -Wextra -O2 -fno-builtin
+# -fno-stack-protector: no hidden __stack_chk_fail library call either.
+CFLAGS  ?= -std=c99 -Wall -Wextra -O2 -fno-builtin -fno-stack-protector
 SRC     = programs/assembler.c programs/cpu.c programs/dump.c programs/util.c programs/programs.c
 HEADERS = programs/isa.h programs/assembler.h programs/cpu.h programs/dump.h programs/util.h programs/programs.h
 

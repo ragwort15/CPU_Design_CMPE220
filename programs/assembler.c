@@ -290,11 +290,12 @@ static int encode(const char *line, int lineno, uint16_t *out) {
         *out = (uint16_t)((OP_LD << 12) | (rd << 8) | (ad & 0xFF));
         return 0;
     }
-    /* ---- ST [addr8], rs  — address first, source register second ---- */
+    /* ---- ST [addr8], rd  — address first, then the source register,
+     *      which is encoded in the rd field (bits 11-8) ---- */
     if (str_eq(mn, "ST")) {
-        int rs = getreg(a2, lineno); if (rs < 0) return -1;
+        int rd = getreg(a2, lineno); if (rd < 0) return -1;
         int ad;  if (parse_addr(a1, lineno, &ad) != 0) return -1;
-        *out = (uint16_t)((OP_ST << 12) | (rs << 8) | (ad & 0xFF));
+        *out = (uint16_t)((OP_ST << 12) | (rd << 8) | (ad & 0xFF));
         return 0;
     }
     /* ---- LDR rd, [rs+off4]  (M-format) ---- */
